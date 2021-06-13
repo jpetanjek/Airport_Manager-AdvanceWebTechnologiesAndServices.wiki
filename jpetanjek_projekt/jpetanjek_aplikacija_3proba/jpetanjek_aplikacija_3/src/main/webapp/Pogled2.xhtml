@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="./predlozak.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="naslov">
+        Pogled 2
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form>
+             <h:outputText value="#{statusGrupe.uiStanje}" 
+                              escape="false"/>
+            <h:commandButton value="PAUZA" action="#{statusGrupe.pauziraj()}"/>
+            <h:commandButton value="RADI" action="#{statusGrupe.radi()}"/>
+            <h:commandButton value="KRAJ" action="#{statusGrupe.kraj()}"/>
+            <h:commandButton value="STANJE" action="#{statusGrupe.stanje()}"/>
+        </h:form>
+        <h:form>
+             <h:outputText value="#{statusGrupe.uiStanjeGrupe}" 
+                              escape="false"/>
+            <h:commandButton value="PRIJAVI" action="#{statusGrupe.prijavi()}"/>
+            <h:commandButton value="ODJAVI" action="#{statusGrupe.odjavi()}"/>
+            <h:commandButton value="AKTIVIRAJ" action="#{statusGrupe.aktiviraj()}"/>
+            <h:commandButton value="BLOKIRAJ" action="#{statusGrupe.blokiraj()}"/>
+            <h:commandButton value="STANJE" action="#{statusGrupe.trenutnoStanjeGrupe()}"/>
+        </h:form>
+        <h:form>
+            <h:outputLabel>Unesi aerodrome (icao): </h:outputLabel>&nbsp;
+                <h:inputText value="#{statusGrupe.uiUnosAero}"/>&nbsp;
+                <h:commandButton value="AERODROMI" action="#{statusGrupe.aerodromi()}"/>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

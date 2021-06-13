@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="./predlozak.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="naslov">
+        #{p['prijavaKorisnika.pogled']} 3
+
+    </ui:define>
+
+    <ui:define  name="header">
+        <script type="text/javascript">
+            var wsocket;
+            function connect() {
+                wsocket = new WebSocket("ws://localhost:8084/jpetanjek_aplikacija_2_2/endpoint");
+                wsocket.onmessage = onMessage;
+            }
+            function onMessage(evt) {
+                var brojJMSLokacija = evt.data;
+                document.getElementById("brojJMSLokacija").innerHTML = brojJMSLokacija;
+            }
+            function posaljiPoruku(poruka) {
+                wsocket.send(poruka);
+            }
+            window.addEventListener("load", connect, false);
+        </script>
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:outputText id="brojJMSLokacija" value="Broj aerodroma za koje se dohvacaju podaci: "/><br/> 
+
+
+        <h:form id="aerodromiKorisnika"  >
+            <p:dataTable  value="#{pogled3.aerodromiKorisnika}" var="b" rows="5" paginator="true" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PageLinks} {NextPageLink}" rowsPerPageTemplate="5,10,30,100" >
+                <p:column>
+                    <f:facet name="header">ICAO</f:facet>#{b.ident.ident}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAerodroma.uinaziv']}</f:facet>#{b.ident.name}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAerodroma.drzava']}</f:facet>#{b.ident.isoCountry}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['prijavaKorisnika.brkor']}</f:facet>#{b.ident.getMyairportsList().size()}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['prijavaKorisnika.brdana']}</f:facet>#{b.ident.getMyairportslogList().size()}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['prijavaKorisnika.brletova']}</f:facet>#{b.ident.getAirplanesList().size()}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">Geo  meteo</f:facet>#{pogled3.prikaziGeo(b.ident)}
+                </p:column>
+            </p:dataTable>
+        </h:form> 
+
+        <h:form id="unosNaziva">
+            <h:outputLabel>#{p['filtriranje']} </h:outputLabel>&nbsp;
+            <h:inputText value="#{pogled3.naziv}"/>&nbsp;
+            <h:commandButton value="#{p['Potrazi']}" action="#{pogled3.capi()}">
+                <f:ajax execute="unosNaziva" event="action" render=" formaPretrage" /> 
+            </h:commandButton> 
+        </h:form>
+
+        <h:form id="formaPretrage">
+            <p:selectOneMenu  value="#{pogled3.odabraniAero}" >
+                <f:selectItem itemLabel="#{p['odaberi']}" itemValue="" noSelectionOption="true" />
+                <f:selectItems value="#{pogled3.filtriraniAerodromi}" var="k" 
+                               itemLabel="#{k.ident} #{k.name} " itemValue="#{k.ident}"/>
+                <p:ajax event="change" update="@this" />
+            </p:selectOneMenu>
+        </h:form>
+        <h:form id="gumbPretrage">     
+            <h:commandButton value="#{p['pregledAerodroma.dodajAerodrom']}"  action="#{pogled3.dodajPrekoWS()}">
+                <f:ajax execute="formaPretrage gumbPretrage " event="action" render="aerodromiKorisnika" /> 
+            </h:commandButton> 
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

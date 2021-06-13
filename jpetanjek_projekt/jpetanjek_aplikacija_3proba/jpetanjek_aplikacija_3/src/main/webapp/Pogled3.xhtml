@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="./predlozak.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="naslov">
+        Pogled 3
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form>
+            <p:dataTable scrollable="true" scrollHeight="150" value="#{mqttpregledzrno.listaMqtt}" var="a" rows="#{mqttpregledzrno.stranicenje}" paginator="true" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PageLinks} {NextPageLink}" rowsPerPageTemplate="5,10,30,100" >
+                <p:column>
+                    <f:facet name="header">id</f:facet>#{a.id}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">korisnik</f:facet>#{a.korisnik}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">poruka</f:facet>#{a.poruka}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">Aerodrom</f:facet>#{a.aerodrom}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">avion</f:facet>#{a.avion}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">oznaka</f:facet>#{a.oznaka}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">vrijeme</f:facet>#{a.vrijeme}
+                </p:column>
+            </p:dataTable>
+                            <h:commandButton value="OBRISI SVE MQTT PORUKE" action="#{mqttpregledzrno.obrisiSve()}"/>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>

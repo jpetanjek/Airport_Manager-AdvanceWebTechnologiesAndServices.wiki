@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<comment>NWTIS konfiguracija</comment>
+<entry key="server.database">jdbc:mysql://localhost/</entry>
+<entry key="admin.username">nwtis_admin</entry>
+<entry key="admin.password">nwtis_foi</entry>
+<entry key="admin.database">nwtis_g1</entry>
+<entry key="user.username">nwtis_g1</entry>
+<entry key="user.password">g1_nwtis</entry>
+<entry key="user.database">nwtis_g1</entry>
+<entry key="driver.database.odbc">sun.jdbc.odbc.JdbcOdbcDriver</entry>
+<entry key="jdbc.mysql">com.mysql.jdbc.Driver</entry>
+<entry key="jdbc.derby">org.apache.derby.jdbc.ClientDriver</entry>
+<entry key="LocationIQ.token">*</entry>
+<entry key="OpenWeatherMap.apikey">*</entry> 
+<entry key="OpenSkyNetwork.korisnik">*</entry> 
+<entry key="OpenSkyNetwork.lozinka">*</entry> 
+<entry key="preuzimanje.status">true</entry> 
+<entry key="preuzimanje.pocetak">27.04.2020</entry> 
+<entry key="preuzimanje.kraj">30.04.2020</entry> 
+<entry key="preuzimanje.ciklus">60</entry> 
+<entry key="preuzimanje.pauza">1000</entry>
+</properties>

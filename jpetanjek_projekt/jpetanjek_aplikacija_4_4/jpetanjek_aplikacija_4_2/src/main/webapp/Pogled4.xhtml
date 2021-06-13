@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="./predlozak.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="naslov">
+        #{p['prijavaKorisnika.pogled']} 4
+
+    </ui:define>
+
+    <ui:define name="content">
+
+
+        <h:form id="aerodromiKorisnika"  >
+            <p:dataTable  value="#{pogled4.aerodromiKorisnika}" var="b" rows="5" paginator="true" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PageLinks} {NextPageLink}" rowsPerPageTemplate="5,10,30,100" >
+                <p:column>
+                    <f:facet name="header">ICAO</f:facet>#{b.icao}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAerodroma.uinaziv']}</f:facet>#{b.naziv}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAerodroma.drzava']}</f:facet>#{b.drzava}
+                </p:column>
+                <p:column>
+                    <h:commandButton value="#{p['pregledAerodroma.preuzmiavione']}" action="#{pogled4.prikaziAvione(b.icao)}">
+                        <f:ajax execute="aerodromiKorisnika" event="action" render="formaAvioniAerodroma" /> 
+                    </h:commandButton> 
+                </p:column>
+            </p:dataTable>
+
+                <h:outputLabel>Format: 20.04.2020 00:00 </h:outputLabel>&nbsp;
+                <h:outputLabel>#{p['pregledAerodroma.od']} </h:outputLabel>&nbsp;
+                <h:inputText value="#{pogled4.od_datum}"/>&nbsp;
+                <h:outputLabel>#{p['pregledAerodroma.do']}</h:outputLabel>&nbsp;
+                <h:inputText value="#{pogled4.do_datum}"/><br/>
+        </h:form> 
+
+        <h:form id="formaAvioniAerodroma">
+            <p:dataTable value="#{pogled4.avioniAerodroma}" var="a" rows="5" paginator="true" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PageLinks} {NextPageLink}" rowsPerPageTemplate="5,10,30,100" >
+                <p:column>
+                    <f:facet name="header">ICAO24</f:facet>#{a.icao24}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.pozivni']}</f:facet>#{a.callsign}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.1vrijeme']}</f:facet>#{pogled4.hrvDatum(a.firstSeen)}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.2vrijeme']}</f:facet>#{pogled4.hrvDatum(a.lastSeen)}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.polazniaerodrom']}</f:facet>#{a.estDepartureAirport}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.odredisniaerodrom']}</f:facet>#{a.estArrivalAirport}
+                </p:column>
+                <p:column>
+                    <h:commandButton value="#{p['pregledAerodroma.preuzmiavione']}" action="#{pogled4.prikaziLetove(a.icao24)}">
+                    <f:ajax execute="formaAvioniAerodroma" event="action" render=" formaLetova" /> 
+            </h:commandButton> 
+                </p:column>
+            </p:dataTable>
+        </h:form>
+
+        <h:form id="formaLetova">
+            <p:dataTable value="#{pogled4.letoviAviona}" var="c" rows="5" paginator="true" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PageLinks} {NextPageLink}" rowsPerPageTemplate="5,10,30,100" >
+                <p:column>
+                    <f:facet name="header">ICAO24</f:facet>#{c.icao24}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.pozivni']}</f:facet>#{c.callsign}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.1vrijeme']}</f:facet>#{pogled4.hrvDatum(c.firstSeen)}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.2vrijeme']}</f:facet>#{pogled4.hrvDatum(c.lastSeen)}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.polazniaerodrom']}</f:facet>#{c.estDepartureAirport}
+                </p:column>
+                <p:column>
+                    <f:facet name="header">#{p['pregledAviona.odredisniaerodrom']}</f:facet>#{c.estArrivalAirport}
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

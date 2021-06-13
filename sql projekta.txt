@@ -1,0 +1,10 @@
+CREATE TABLE dnevnik (
+  primatelj varchar(30) NOT NULL DEFAULT '',
+  posiljatelj varchar(30) NOT NULL DEFAULT '',
+  kor_ime varchar(10) NOT NULL DEFAULT '',
+  sadrzaj varchar(2000) NOT NULL DEFAULT '',
+  datum TIMESTAMP NOT NULL,  
+  vrijemeObrade float not null default 0,
+  PRIMARY KEY (kor_ime, datum),
+  FOREIGN KEY (kor_ime) REFERENCES korisnici (kor_ime)
+);

@@ -1,0 +1,444 @@
+{
+	"info": {
+		"_postman_id": "78c133f2-ae80-42ff-9d9b-415d7307b1a7",
+		"name": "jpetanjek_app_3_REST",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "/ 1. metoda",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true,
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "korisnik",
+						"type": "text",
+						"value": "pero"
+					},
+					{
+						"key": "lozinka",
+						"type": "text",
+						"value": "123456"
+					},
+					{
+						"key": "Accept",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/ 2. metoda",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "korisnik",
+						"value": "admin",
+						"type": "text"
+					},
+					{
+						"key": "lozinka",
+						"value": "123456",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"icao\": \"RJTT\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/ 3. metoda",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "korisnik",
+						"type": "text",
+						"value": "pero"
+					},
+					{
+						"key": "lozinka",
+						"type": "text",
+						"value": "123456"
+					},
+					{
+						"key": "Accept",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi/KTUL",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi",
+						"KTUL"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/ 4. metoda",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "korisnik",
+						"type": "text",
+						"value": "pero"
+					},
+					{
+						"key": "lozinka",
+						"type": "text",
+						"value": "123456"
+					},
+					{
+						"key": "Accept",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi/EDDF",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi",
+						"EDDF"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/ 5. metoda",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "korisnik",
+						"type": "text",
+						"value": "pero"
+					},
+					{
+						"key": "lozinka",
+						"type": "text",
+						"value": "123456"
+					},
+					{
+						"key": "Accept",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi/EDDF/avioni",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi",
+						"EDDF",
+						"avioni"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/svi 6. metoda naziv Z%",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "korisnik",
+						"value": "pero",
+						"type": "text"
+					},
+					{
+						"key": "lozinka",
+						"value": "123456",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi/svi?naziv=Z%",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi",
+						"svi"
+					],
+					"query": [
+						{
+							"key": "naziv",
+							"value": "Z%"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/svi 6. metoda naziv %",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "korisnik",
+						"type": "text",
+						"value": "pero"
+					},
+					{
+						"key": "lozinka",
+						"type": "text",
+						"value": "123456"
+					},
+					{
+						"key": "Accept",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi/svi?naziv=%",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi",
+						"svi"
+					],
+					"query": [
+						{
+							"key": "naziv",
+							"value": "%"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/svi 6. metoda drzava GB",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "korisnik",
+						"type": "text",
+						"value": "pero"
+					},
+					{
+						"key": "lozinka",
+						"type": "text",
+						"value": "123456"
+					},
+					{
+						"key": "Accept",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi/svi?drzava=GB",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi",
+						"svi"
+					],
+					"query": [
+						{
+							"key": "drzava",
+							"value": "GB"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/ 7. metoda",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "korisnik",
+						"type": "text",
+						"value": "pero"
+					},
+					{
+						"key": "lozinka",
+						"type": "text",
+						"value": "123456"
+					},
+					{
+						"key": "Accept",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8084/jpetanjek_aplikacija_3/webresources/aerodromi/komande?komanda=KORISNIK pero; LOZINKA 123456; DODAJ;?vrijemePrijema=18.06.2020 12.00.00.1234",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"jpetanjek_aplikacija_3",
+						"webresources",
+						"aerodromi",
+						"komande"
+					],
+					"query": [
+						{
+							"key": "komanda",
+							"value": "KORISNIK pero; LOZINKA 123456; DODAJ;?vrijemePrijema=18.06.2020 12.00.00.1234"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"protocolProfileBehavior": {}
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<comment>NWTIS konfiguracija</comment>
+<entry key="server.database">jdbc:derby://localhost:1527/</entry>
+<entry key="server.port">8000</entry>
+<entry key="server.adresa">localhost</entry>
+<entry key="admin.username">nwtis_g1</entry>
+<entry key="admin.password">g1_nwtis</entry>
+<entry key="admin.database">nwtis_g1</entry>
+<entry key="user.username">nwtis_g1</entry>
+<entry key="user.password">g1_nwtis</entry>
+<entry key="user.database">nwtis_jpetanjek_bp_2</entry>
+<entry key="user.subversionname">jpetanjek</entry>
+<entry key="user.subversionlozinka">J9LykI</entry>
+<entry key="jdbc.mysql">com.mysql.jdbc.Driver</entry>
+<entry key="jdbc.derby">org.apache.derby.jdbc.ClientDriver</entry>
+<entry key="LocationIQ.token">*</entry>
+<entry key="OpenWeatherMap.apikey">*</entry> 
+<entry key="OpenSkyNetwork.korisnik">*</entry> 
+<entry key="OpenSkyNetwork.lozinka">*</entry> 
+<entry key="preuzimanje.status">true</entry> 
+<entry key="preuzimanje.pocetak">27.02.2020</entry> 
+<entry key="preuzimanje.kraj">29.04.2020</entry> 
+<entry key="preuzimanje.ciklus">60</entry> 
+<entry key="preuzimanje.pauza">1000</entry>
+<entry key="zadatak.tri">60000</entry>
+<entry key="app3.stranicenje">11</entry>
+<entry key="mqtt.host">nwtis.foi.hr</entry>
+<entry key="mqtt.port">61613</entry>
+<entry key="mqtt.destination">/NWTiS/jpetanjek</entry>
+
+
+
+
+</properties>
